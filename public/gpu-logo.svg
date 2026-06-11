@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#1a237e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8901f"/>
+      <stop offset="100%" stop-color="#ffca28"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+
+  <!-- Gold border -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Graduation cap board (mortarboard top) -->
+  <polygon points="32,13 54,23 32,33 10,23" fill="url(#gold)"/>
+
+  <!-- Cap top shine -->
+  <polygon points="32,13 54,23 32,33 10,23" fill="none" stroke="#fff" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- Left tassel string -->
+  <line x1="10" y1="23" x2="10" y2="38" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Tassel ball -->
+  <circle cx="10" cy="40" r="2.5" fill="url(#gold)"/>
+
+  <!-- Graduation cap cylinder (body) -->
+  <path d="M20,27 L20,38 Q20,44 32,44 Q44,44 44,38 L44,27" fill="url(#gold)" opacity="0.85"/>
+
+  <!-- Cap cylinder shine -->
+  <path d="M20,27 L20,38 Q20,44 32,44 Q44,44 44,38 L44,27" fill="none" stroke="#fff" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- GPU initials below cap -->
+  <text x="32" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-weight="bold" fill="url(#gold)" letter-spacing="1">GPU</text>
+</svg>
