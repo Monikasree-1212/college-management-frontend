@@ -35,17 +35,30 @@ export default function StudentDashboard() {
       api.get('/exams/results/me'),
     ]).then(([p, att, f, ann, res]) => {
       setProfile(p.data);
-      setAttendance(att.data);
+      // Normalise attendance so percentage is always a valid number
+      const normalised = (Array.isArray(att.data) ? att.data : []).map(a => ({
+        ...a,
+        present:    Number(a.present)    || 0,
+        total:      Number(a.total)      || 0,
+        percentage: Number(a.percentage) > 0
+          ? Number(a.percentage)
+          : (Number(a.total) > 0 ? Number(((Number(a.present) / Number(a.total)) * 100).toFixed(1)) : 0),
+      }));
+      console.log('Attendance Data:', normalised);
+      setAttendance(normalised);
       setFees(f.data);
       setAnnouncements(ann.data.slice(0, 4));
       setResults(res.data);
     }).catch(console.error);
   }, []);
 
-  const avgAtt    = attendance.length ? (attendance.reduce((s, a) => s + parseFloat(a.percentage), 0) / attendance.length).toFixed(1) : 0;
+  const validCourses = attendance.filter(a => (a.total || 0) > 0);
+  const avgAtt = validCourses.length > 0
+    ? Number((validCourses.reduce((s, a) => s + a.percentage, 0) / validCourses.length).toFixed(1))
+    : 0;
   const pendingFees = fees.filter(f => f.status !== 'paid').length;
-  const radialData = [{ name: 'Attendance', value: parseFloat(avgAtt), fill: avgAtt >= 75 ? '#4ade80' : '#f87171' }];
-  const attChartData = attendance.map(a => ({ name: a.course?.code || 'N/A', pct: parseFloat(a.percentage) }));
+  const radialData = [{ name: 'Attendance', value: avgAtt || 0, fill: avgAtt >= 75 ? '#4ade80' : '#f87171' }];
+  const attChartData = attendance.map(a => ({ name: a.course?.code || 'N/A', pct: a.percentage || 0 }));
 
   return (
     <div className="space-y-6 animate-fade-in">
